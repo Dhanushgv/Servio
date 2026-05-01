@@ -44,13 +44,3 @@ python manage.py runserver
 | PATCH | `/api/requests/<id>/` | ✅ JWT | Update request |
 | DELETE | `/api/requests/<id>/` | ✅ JWT | Delete request |
 
-## What was fixed
-- `SignupView` — was returning 401 for everyone (missing `AllowAny`)
-- `SignupView` — now returns JWT tokens immediately after signup
-- `RequestListCreateView` — was returning ALL users' requests; now filtered by JWT user
-- `perform_create` — user is auto-set from JWT; frontend never needs to send user ID
-- `RequestSerializer` — `user` and `status` are now read-only
-- `ProviderSerializer` — now exposes `username` and `service_name` (not just FK ids)
-- `ProviderListView` — now supports `?service=<id>` and `?available=true` filtering
-- `settings.py` — CORS fully configured, `corsheaders` added to INSTALLED_APPS and MIDDLEWARE (first position)
-- `requirements.txt` — was UTF-16 encoded and unreadable; rewritten
